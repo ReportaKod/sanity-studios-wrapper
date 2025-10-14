@@ -1,0 +1,12 @@
+{
+  "name": "@koffi-studios/shared-sanity-config",
+  "version": "1.0.0",
+  "description": "Shared Sanity configuration for Koffi Studios projects",
+  "main": "index.js",
+  "dependencies": {
+    "next-sanity": "^9.3.10"
+  },
+  "peerDependencies": {
+    "next": ">=14.0.0"
+  }
+}

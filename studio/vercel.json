@@ -1,0 +1,19 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "sanity",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "env": {
+    "SANITY_STUDIO_PROJECT_ID": "@sanity_studio_project_id",
+    "SANITY_STUDIO_DATASET": "@sanity_studio_dataset",
+    "NEXT_PUBLIC_SANITY_PROJECT_ID": "@next_public_sanity_project_id",
+    "NEXT_PUBLIC_SANITY_DATASET": "@next_public_sanity_dataset",
+    "NEXT_PUBLIC_ELS_TOGO_SANITY_PROJECT_ID": "@next_public_els_togo_sanity_project_id",
+    "NEXT_PUBLIC_ELS_TOGO_SANITY_DATASET": "@next_public_els_togo_sanity_dataset"
+  }
+}
