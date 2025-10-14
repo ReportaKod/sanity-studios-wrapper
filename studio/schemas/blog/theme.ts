@@ -1,34 +1,47 @@
+import { StackCompactIcon } from '@sanity/icons'
 import { defineField, defineType } from "sanity";
 
 export default defineType({
   name: "theme",
-  title: "Thème",
+  title: "Rubrique",
+  icon: StackCompactIcon,
   type: "document",
   fields: [
     defineField({
-      name: "title",
-      title: "Titre du thème",
+      name: "name",
+      title: "Name",
       type: "string",
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "description",
-      title: "Description",
-      type: "text",
+      name: "title",
+      title: "Titre",
+      type: "string",
+      description: "Titre alternatif pour compatibilité",
     }),
     defineField({
-      name: "color",
-      title: "Couleur principale",
-      type: "string",
+      name: "slug",
+      title: "Slug de thème",
+      type: "slug",
+      description: "Un slug de theme (= une partie de l'url) est requis pour accéder à l'article",
       options: {
-        list: [
-          { title: "Vert", value: "green" },
-          { title: "Bleu", value: "blue" },
-          { title: "Rouge", value: "red" },
-          { title: "Violet", value: "purple" },
-          { title: "Orange", value: "orange" },
-        ],
+        source: "name",
+        maxLength: 96,
+        isUnique: (value, context) => context.defaultIsUnique(value, context),
       },
-    }),
+      validation: (rule) => rule.required(),
+    })
   ],
+  preview: {
+    select: {
+      title: "name",
+      subtitle: "slug.current",
+    },
+    prepare({ title, subtitle }) {
+      return {
+        title: title || "Untitled Theme",
+        subtitle: subtitle ? `/${subtitle}` : "No slug",
+      };
+    },
+  },
 });

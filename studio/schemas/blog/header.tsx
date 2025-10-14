@@ -1,64 +1,36 @@
+import { CogIcon } from "@sanity/icons";
 import { defineField, defineType } from "sanity";
 
 export default defineType({
   name: "header",
-  title: "En-tête",
+  title: "Barre de navigation",
   type: "document",
+  icon: CogIcon,
   fields: [
     defineField({
-      name: "logo",
-      title: "Logo",
-      type: "image",
-      options: {
-        hotspot: true,
-        aiAssist: {
-          imageDescriptionField: "alt",
-        },
-      },
-      fields: [
-        {
-          name: "alt",
-          type: "string",
-          title: "Texte alternatif",
-          description: "Important pour l'accessibilité et le SEO.",
-        },
-      ],
+      name: "titre",
+      description: "C'est le titre de votre site sur le header",
+      title: "Titre du journal",
+      type: "string",
+      validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "navigation",
-      title: "Navigation",
-      type: "array",
-      of: [
-        {
-          type: "object",
-          name: "navItem",
-          title: "Élément de navigation",
-          fields: [
-            {
-              name: "label",
-              title: "Label",
-              type: "string",
-            },
-            {
-              name: "url",
-              title: "URL",
-              type: "string",
-            },
-            {
-              name: "external",
-              title: "Lien externe",
-              type: "boolean",
-              initialValue: false,
-            },
-          ],
-        },
-      ],
+      name: "caption",
+      title: "Chapeau",
+      type: "string",
     }),
+    defineField({
+      name: "aboutPage",
+      title: "Page 'Qui sommes-nous'",
+      description: "Sélectionnez l'article qui servira de page 'Qui sommes-nous' dans le menu",
+      type: "reference",
+      to: [{ type: "post" }],
+    })
   ],
   preview: {
     prepare() {
       return {
-        title: "En-tête",
+        title: "Header",
       };
     },
   },
