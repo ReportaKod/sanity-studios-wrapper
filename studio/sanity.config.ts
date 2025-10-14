@@ -19,15 +19,15 @@ export default defineConfig([
     dataset: blogApiConfig.dataset,
     name: 'blog-workspace',
     basePath: '/blog',
-    title: 'Blog Koffi Reportakod',
+    title: `Blog Koffi Reportakod ${blogApiConfig.dataset === 'development' ? '🔧 DEV' : '🚀 PROD'}`,
     subtitle: 'News and Blog Content Management',
-    icon: () => '🌍',
+    icon: () => '🟢',
     studio: {
       components: {
         layout: (props) => {
           // Inject custom CSS for blog workspace
           if (typeof document !== 'undefined') {
-            const styleId = 'blog-studio-theme';
+            const styleId = 'blog-studio-theme-v2';
             if (!document.getElementById(styleId)) {
               const style = document.createElement('style');
               style.id = styleId;
@@ -40,48 +40,13 @@ export default defineConfig([
                 [data-sanity] {
                   font-family: 'Josefin Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
                 }
-                .dataset-indicator {
-                  position: fixed;
-                  bottom: 20px;
-                  left: 20px;
-                  z-index: 1000;
-                  padding: 6px 12px;
-                  border-radius: 20px;
-                  font-size: 12px;
-                  font-weight: 600;
-                  text-transform: uppercase;
-                  letter-spacing: 0.5px;
-                  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-                }
-                .dataset-indicator.development {
-                  background: #fef3c7;
-                  color: #92400e;
-                  border: 1px solid #f59e0b;
-                }
-                .dataset-indicator.production {
-                  background: #dcfce7;
-                  color: #166534;
-                  border: 1px solid #22c55e;
-                }
               `;
               document.head.appendChild(style);
             }
-          }
-          // Add dataset indicator after rendering
-          const result = props.renderDefault(props);
-          
-          // Add dataset indicator to the DOM
-          setTimeout(() => {
-            const existingIndicator = document.querySelector('.dataset-indicator-blog');
-            if (existingIndicator) existingIndicator.remove();
             
-            const indicator = document.createElement('div');
-            indicator.className = `dataset-indicator dataset-indicator-blog ${blogApiConfig.dataset}`;
-            indicator.textContent = blogApiConfig.dataset;
-            document.body.appendChild(indicator);
-          }, 100);
-          
-          return result;
+            // Simple approach - just rely on CSS
+          }
+          return props.renderDefault(props);
         }
       }
     },
@@ -89,8 +54,8 @@ export default defineConfig([
       types: blogSchemas,
     },
     plugins: [
-      structureTool({ structure: pageStructure(blogSchemas.filter(schema => schema.name === 'blogSettings' || schema.name === 'header')) }),
-      singletonPlugin(blogSchemas.filter(schema => schema.name === 'blogSettings' || schema.name === 'header').map(schema => schema.name)),
+      structureTool({ structure: pageStructure(blogSchemas.filter(schema => schema.name === 'settings' || schema.name === 'header')) }),
+      singletonPlugin(blogSchemas.filter(schema => schema.name === 'settings' || schema.name === 'header').map(schema => schema.name)),
       unsplashImageAsset(),
       ...(assistWithPresets() ? [assistWithPresets()!] : []),
       ...(process.env.NODE_ENV === 'development' ? [visionTool({ defaultApiVersion: blogApiConfig.apiVersion })] : []),
@@ -102,9 +67,9 @@ export default defineConfig([
     dataset: elsTogoApiConfig.dataset,
     name: 'els-togo-workspace',
     basePath: '/els-togo',
-    title: 'Els Togo V2',
+    title: `Els Togo V2 ${elsTogoApiConfig.dataset === 'development' ? '🔧 DEV' : '🚀 PROD'}`,
     subtitle: 'Association Content Management',
-    icon: () => '🌍',
+    icon: () => '🔴',
     studio: {
       components: {
         layout: (props) => {
@@ -123,48 +88,11 @@ export default defineConfig([
                 [data-sanity] {
                   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
                 }
-                .dataset-indicator {
-                  position: fixed;
-                  bottom: 20px;
-                  left: 20px;
-                  z-index: 1000;
-                  padding: 6px 12px;
-                  border-radius: 20px;
-                  font-size: 12px;
-                  font-weight: 600;
-                  text-transform: uppercase;
-                  letter-spacing: 0.5px;
-                  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-                }
-                .dataset-indicator.development {
-                  background: #fef3c7;
-                  color: #92400e;
-                  border: 1px solid #f59e0b;
-                }
-                .dataset-indicator.production {
-                  background: #dcfce7;
-                  color: #166534;
-                  border: 1px solid #22c55e;
-                }
               `;
               document.head.appendChild(style);
             }
           }
-          // Add dataset indicator after rendering
-          const result = props.renderDefault(props);
-          
-          // Add dataset indicator to the DOM
-          setTimeout(() => {
-            const existingIndicator = document.querySelector('.dataset-indicator-els-togo');
-            if (existingIndicator) existingIndicator.remove();
-            
-            const indicator = document.createElement('div');
-            indicator.className = `dataset-indicator dataset-indicator-els-togo ${elsTogoApiConfig.dataset}`;
-            indicator.textContent = elsTogoApiConfig.dataset;
-            document.body.appendChild(indicator);
-          }, 100);
-          
-          return result;
+          return props.renderDefault(props);
         }
       }
     },

@@ -1,32 +1,18 @@
 import { defineField, defineType } from "sanity";
+import {CogIcon} from '@sanity/icons'
 
 export default defineType({
-  name: "parameters",
-  title: "Paramètres",
-  type: "object",
-  fields: [
-    defineField({
-      name: "key",
-      title: "Clé",
-      type: "string",
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: "value",
-      title: "Valeur",
-      type: "string",
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: "description",
-      title: "Description",
-      type: "text",
-    }),
-  ],
-  preview: {
-    select: {
-      title: "key",
-      subtitle: "value",
-    },
-  },
-});
+    name: 'parameters',
+    type: 'object',
+    title: 'Vos paramètres',
+    description: '',
+    icon: CogIcon,
+    fields: [
+      defineField({
+        name: 'dropcap',
+        type: 'boolean',
+        title: 'Première lettre du premier paragraphe : désactiver l\' agrandissement',
+        description: '',
+      })
+    ]
+  })

@@ -1,45 +1,24 @@
 import { defineField, defineType } from "sanity";
-import { PlayIcon } from '@sanity/icons'
+import { PlayIcon } from '@sanity/icons';
 
 export default defineType({
-  name: "youtube",
-  title: "YouTube Video",
-  type: "object",
-  icon: PlayIcon,
-  fields: [
-    defineField({
-      name: "url",
-      title: "YouTube URL",
-      type: "url",
-      description: "Paste the YouTube video URL here",
-      validation: (rule) => rule.required().uri({
-        scheme: ['http', 'https']
+    name: 'youtube',
+    type: 'object',
+    title: 'Vidéo Youtube',
+    description: 'Vidéo Youtube à intégrer dans un article. Il faut l\'id de la vidéo.',
+    icon: PlayIcon,
+    fields: [
+      defineField({
+        name: 'id',
+        type: 'string',
+        title: 'Youtube video ID',
+        description: 'Prendre la partie après "v=" et avant tout caractère "&" dans l\'url du navigateur une fois sur la vidéo.',
       }),
-    }),
-    defineField({
-      name: "title",
-      title: "Video Title",
-      type: "string",
-      description: "Optional title for the video",
-    }),
-    defineField({
-      name: "caption",
-      title: "Caption",
-      type: "string",
-      description: "Optional caption for the video",
-    }),
-  ],
-  preview: {
-    select: {
-      title: "title",
-      url: "url",
-    },
-    prepare({ title, url }) {
-      return {
-        title: title || "YouTube Video",
-        subtitle: url,
-        media: PlayIcon,
-      };
-    },
-  },
-});
+      defineField({
+        name: 'title',
+        type: 'string',
+        title: 'Label pour l\' accessibilité',
+        description: 'Description trés courte pour l`accesibilité: les lecteurs d\'écran lirons cette description.',
+      }),
+    ]
+  })
